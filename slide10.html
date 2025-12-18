@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Slide 6</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+    body {
+        font-family: 'Inter', 'Noto Sans KR', sans-serif;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background-color: #f3f4f6;
+    }
+    .text-accent { color: #fc5e20; }
+    .bg-accent { background-color: #fc5e20; }
+    .bg-accent-light { background-color: #fff0e8; }
+    .border-accent { border-color: #fc5e20; }
+    
+    .slide-container {
+        width: 1280px;
+        height: 720px;
+        display: flex;
+        position: relative;
+        background-color: white;
+        overflow: hidden;
+    }
+
+    /* Workflow Cards */
+    .workflow-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease;
+        position: relative;
+        z-index: 10;
+    }
+    .workflow-card:hover {
+        transform: translateY(-5px);
+    }
+
+    /* Flow Arrows */
+    .flow-arrow {
+        flex: 1;
+        height: 2px;
+        background: #e5e7eb;
+        position: relative;
+        margin: 0 10px;
+    }
+    .flow-arrow::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 0;
+        height: 0;
+        border-left: 8px solid #e5e7eb;
+        border-top: 6px solid transparent;
+        border-bottom: 6px solid transparent;
+    }
+    
+    /* Integration Icons */
+    .icon-notion { color: #000000; background-color: #f3f3f3; }
+    .icon-confluence { color: #0052CC; background-color: #e6f0ff; }
+    .icon-chat { color: #00AC47; background-color: #e6f7ed; }
+
+    /* Connector Dots */
+    .connector-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: white;
+        border: 2px solid #e5e7eb;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 20;
+    }
+    .connector-left { left: -6px; }
+    .connector-right { right: -6px; }
+
+</style>
+</head>
+<body>
+<div class="slide-container shadow-2xl">
+<!-- Left Sidebar / Stripe -->
+<div class="w-[32px] h-full bg-accent flex-shrink-0 z-20"></div>
+<!-- Main Content -->
+<div class="flex-1 flex flex-col px-10 py-10 bg-gray-50/50 relative">
+<!-- Header -->
+<div class="mb-10 z-10">
+<div class="flex items-center space-x-2 mb-2">
+<span class="px-3 py-1 bg-gray-200 text-gray-600 rounded text-xs font-bold tracking-wider uppercase">Advanced Workflow</span>
+<span class="w-1 h-1 bg-gray-400 rounded-full"></span>
+<span class="text-accent font-semibold text-sm tracking-wide">Automation Integration</span>
+</div>
+<h1 class="text-3xl font-black text-gray-900">
+                이런 확장도 가능합니다 (선택 사항)
+            </h1>
+</div>
+<!-- Workflow Diagram Container -->
+<div class="flex-1 flex items-stretch justify-between gap-3 relative z-10 mb-6">
+<!-- Stage 1: Sources (Notion/Confluence) -->
+<div class="w-[300px] workflow-card border-t-4 border-gray-400 flex flex-col p-5">
+<div class="connector-dot connector-right bg-gray-400 border-gray-400"></div>
+<div class="mb-4 flex items-center justify-between">
+<h3 class="font-bold text-gray-700 text-lg">Reference Data</h3>
+<div class="flex space-x-2">
+<div class="w-8 h-8 rounded flex items-center justify-center bg-white border border-gray-200 p-1"><img src="assets/notion.svg" alt="Notion" class="w-5 h-5"/></div>
+<div class="w-8 h-8 rounded flex items-center justify-center icon-confluence text-lg"><i class="fab fa-confluence"></i></div>
+</div>
+</div>
+<div class="flex-1 bg-gray-50 rounded-lg p-3 space-y-2 border border-gray-100">
+<p class="text-xs font-bold text-gray-400 uppercase mb-1">Source Documents</p>
+<div class="flex items-center bg-white p-2 rounded border border-gray-200 shadow-sm">
+<i class="fas fa-file-alt text-gray-400 mr-2 text-xs"></i>
+<p class="text-xs text-gray-600 truncate">Notion: SoftWave 2025 후기 모음 DB</p>
+</div>
+<div class="flex items-center bg-white p-2 rounded border border-gray-200 shadow-sm">
+<i class="fas fa-file-alt text-blue-300 mr-2 text-xs"></i>
+<p class="text-xs text-gray-600 truncate">Confluence: PoC 기술 검토 리포트 초안</p>
+</div>
+<div class="flex items-center bg-white p-2 rounded border border-gray-200 shadow-sm">
+<i class="fas fa-sticky-note text-yellow-300 mr-2 text-xs"></i>
+<p class="text-xs text-gray-600 truncate">Meeting Notes: 12/08 기획 회의록</p>
+</div>
+</div>
+<div class="mt-4 text-center">
+<p class="text-[10px] text-gray-400">데이터를 자동으로 읽어옵니다</p>
+</div>
+</div>
+<!-- Arrow 1 -->
+<div class="flex flex-col justify-center items-center w-12 relative">
+<div class="h-1 w-full border-t-2 border-dashed border-gray-300"></div>
+<div class="absolute bg-white p-1 rounded-full border border-gray-200">
+<i class="fas fa-chevron-right text-gray-400 text-xs"></i>
+</div>
+</div>
+<!-- Stage 2: Claude Processing -->
+<div class="w-[320px] workflow-card border-t-4 border-accent flex flex-col p-0 overflow-hidden transform scale-105 shadow-xl">
+<div class="connector-dot connector-left bg-accent border-accent"></div>
+<div class="connector-dot connector-right bg-accent border-accent"></div>
+<!-- Header -->
+<div class="bg-accent p-4 text-white">
+<div class="flex items-center justify-center mb-1">
+<div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-3 p-1.5">
+<img src="assets/claude-color.svg" alt="Claude" class="w-6 h-6"/>
+</div>
+<div class="flex items-center">
+<img src="assets/claude-text.svg" alt="Claude" class="h-5 brightness-0 invert"/>
+<span class="font-bold text-xl ml-1">Skills</span>
+</div>
+</div>
+<p class="text-center text-accent-light text-xs opacity-90">Auto-Drafting Engine</p>
+</div>
+<!-- Body -->
+<div class="p-6 flex-1 flex flex-col bg-white">
+<div class="bg-gray-50 rounded-xl p-4 mb-4 relative border border-gray-100">
+<div class="absolute -top-3 left-4 bg-accent text-white text-[10px] px-2 py-0.5 rounded font-mono">PROMPT</div>
+<p class="text-sm text-gray-700 leading-relaxed font-medium">
+                            "<span class="text-blue-600">Notion/Confluence</span>에 정리된 문서들을 참고해서, 
+                            <span class="text-accent">인사이트 리포트 최종본</span>을 작성해줘."
+                        </p>
+</div>
+<div class="flex-1 border-2 border-dashed border-gray-200 rounded-lg p-3 flex flex-col justify-center items-center bg-gray-50/30">
+<i class="fas fa-pen-fancy text-accent mb-2 text-2xl animate-pulse"></i>
+<p class="text-xs text-gray-500 font-bold mb-2">WRITING REPORT...</p>
+<div class="w-full space-y-1.5 px-4">
+<div class="h-1.5 bg-gray-200 rounded w-full"></div>
+<div class="h-1.5 bg-gray-200 rounded w-3/4"></div>
+<div class="h-1.5 bg-gray-200 rounded w-5/6"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Arrow 2 -->
+<div class="flex flex-col justify-center items-center w-12 relative">
+<div class="h-1 w-full border-t-2 border-dashed border-gray-300"></div>
+<div class="absolute bg-white p-1 rounded-full border border-gray-200">
+<i class="fas fa-chevron-right text-gray-400 text-xs"></i>
+</div>
+</div>
+<!-- Stage 3: Output (Archive & Notification) -->
+<div class="w-[300px] workflow-card border-t-4 border-green-500 flex flex-col p-5">
+<div class="connector-dot connector-left bg-green-500 border-green-500"></div>
+<div class="mb-4 flex items-center justify-between">
+<h3 class="font-bold text-gray-700 text-lg">Action &amp; Alert</h3>
+<div class="w-8 h-8 rounded flex items-center justify-center bg-white border border-gray-200 p-1"><img src="assets/google-chat.svg" alt="Google Chat" class="w-5 h-5"/></div>
+</div>
+<div class="flex-1 space-y-4">
+<!-- Archiving -->
+<div class="flex items-start">
+<div class="w-6 h-6 rounded bg-blue-50 text-blue-500 flex items-center justify-center mr-3 mt-0.5 text-xs flex-shrink-0">
+<i class="fas fa-database"></i>
+</div>
+<div>
+<p class="text-xs font-bold text-gray-700">DB Archiving</p>
+<p class="text-[10px] text-gray-500">Notion 'AI VOC 아카이브'에 자동 저장</p>
+</div>
+</div>
+<!-- Notification Card -->
+<div class="bg-white border border-gray-200 rounded-lg shadow-sm p-3 relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-green-500"></div>
+<div class="flex items-center mb-2">
+<img src="/home/user/Downloads/icons8-webhook-material-filled/icons8-webhook-48.svg" alt="Webhook" class="w-4 h-4 mr-2"/>
+<span class="text-[10px] font-bold text-gray-500 uppercase">Google Chat Bot</span>
+</div>
+<p class="text-sm font-bold text-gray-800 mb-1">리포트 업데이트 완료 ✅</p>
+<p class="text-xs text-gray-600 line-clamp-2">SoftWave 2025 피드백 인사이트 리포트가 생성되었습니다. 링크를 확인하세요.</p>
+<div class="mt-2 text-[10px] text-blue-500 font-medium underline">View Report Link</div>
+</div>
+</div>
+<div class="mt-4 text-center">
+<p class="text-[10px] text-gray-400">팀 채널에 즉시 공유됩니다</p>
+</div>
+</div>
+</div>
+<!-- Footer Message -->
+<div class="bg-accent-light rounded-xl p-4 border border-accent/30 flex items-center z-10">
+<div class="w-10 h-10 rounded-full bg-accent flex items-center justify-center text-white mr-4 flex-shrink-0 shadow-lg">
+<i class="fas fa-lightbulb"></i>
+</div>
+<div class="border-l border-accent/30 pl-4">
+<p class="text-base text-gray-800">
+                리포트 작성까지는 <span class="font-bold text-accent">Skills</span>만으로도 가능하지만, 
+                필요하다면 <span class="font-bold text-blue-600">Notion</span>, <span class="font-bold text-blue-700">Confluence</span>, <span class="font-bold text-green-600">Google Chat</span> 등 
+                <span class="border-b border-accent text-gray-900 font-bold">우리 도구들과 함께 유기적으로 동작하는 흐름</span>도 구현할 수 있습니다.
+            </p>
+</div>
+</div>
+<!-- Background Decoration -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full pointer-events-none z-0 overflow-hidden">
+<!-- Connecting curved lines SVG could go here, simplified with css borders above -->
+<div class="absolute right-[-5%] bottom-[-10%] text-[300px] text-gray-100 opacity-50 rotate-12">
+<i class="fas fa-project-diagram"></i>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
+

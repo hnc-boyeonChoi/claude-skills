@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Slide 2</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #f8fafc;
+        }
+        .text-accent { color: #fc5e20; }
+        .bg-accent { background-color: #fc5e20; }
+        .bg-accent-light { background-color: #fff0e8; }
+        .border-accent { border-color: #fc5e20; }
+        
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            display: flex;
+            position: relative;
+            background-color: white;
+            overflow: hidden;
+        }
+        
+        .team-card {
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border: 1px solid #f1f5f9;
+        }
+        .team-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(252, 94, 32, 0.1), 0 10px 10px -5px rgba(252, 94, 32, 0.04);
+            border-color: #fc5e20;
+        }
+        
+        .process-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #e2e8f0;
+            border-radius: 50%;
+            position: relative;
+        }
+        .process-line {
+            height: 2px;
+            background: linear-gradient(to right, #fc5e20, #fdba74);
+            flex: 1;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+<div class="slide-container shadow-2xl">
+<!-- Left Sidebar -->
+<div class="w-[32px] h-full bg-accent flex-shrink-0 z-20"></div>
+
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col px-16 py-10 bg-white relative">
+    <!-- Header -->
+    <div class="mb-10 flex items-end justify-between border-b border-gray-100 pb-6">
+        <div>
+            <div class="flex items-center space-x-3 mb-2">
+                <div class="px-3 py-1 bg-accent-light rounded-full border border-accent/20">
+                    <p class="text-accent text-[10px] font-extrabold tracking-[0.2em] uppercase">Team Overview</p>
+                </div>
+            </div>
+            <h1 class="text-4xl font-black text-gray-900 tracking-tight">제품기획실은 어떤 일을 하고 있을까</h1>
+        </div>
+    </div>
+
+    <!-- Compact 5-Column Grid -->
+    <div class="grid grid-cols-5 gap-4 mb-12">
+        <!-- Card 1 -->
+        <div class="team-card bg-white rounded-2xl p-5 flex flex-col shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-accent-light flex items-center justify-center text-accent mb-4">
+                <i class="fas fa-chart-line text-lg"></i>
+            </div>
+            <h3 class="text-base font-bold text-gray-800 mb-3 tracking-tight">제품전략팀</h3>
+            <ul class="space-y-2.5">
+                <li class="flex items-start text-gray-500 text-xs leading-snug">
+                    <span class="text-accent mr-2">•</span> 시장·경쟁 환경 분석
+                </li>
+                <li class="flex items-start text-gray-500 text-xs leading-snug">
+                    <span class="text-accent mr-2">•</span> 중장기 제품 방향 수립
+                </li>
+            </ul>
+        </div>
+        <!-- Card 2 -->
+        <div class="team-card bg-white rounded-2xl p-5 flex flex-col shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-accent-light flex items-center justify-center text-accent mb-4">
+                <i class="fas fa-file-alt text-lg"></i>
+            </div>
+            <h3 class="text-base font-bold text-gray-800 mb-3 tracking-tight">제품PO팀</h3>
+            <ul class="space-y-2.5">
+                <li class="flex items-start text-gray-500 text-xs leading-snug">
+                    <span class="text-accent mr-2">•</span> PRD 작성
+                </li>
+                <li class="flex items-start text-gray-500 text-xs leading-snug">
+                    <span class="text-accent mr-2">•</span> 백로그 및 릴리즈 관리
+                </li>
+            </ul>
+        </div>
+        <!-- Card 3 -->
+        <div class="team-card bg-white rounded-2xl p-5 flex flex-col shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-accent-light flex items-center justify-center text-accent mb-4">
+                <i class="fas fa-pen-to-square text-lg"></i>
+            </div>
+            <h3 class="text-base font-bold text-gray-800 mb-3 tracking-tight">제품기획팀</h3>
+            <ul class="space-y-2.5">
+                <li class="flex items-start text-gray-500 text-xs leading-snug">
+                    <span class="text-accent mr-2">•</span> 요구사항 정리
+                </li>
+                <li class="flex items-start text-gray-500 text-xs leading-snug">
+                    <span class="text-accent mr-2">•</span> 정책·기능 기획 문서화
+                </li>
+            </ul>
+        </div>
+        <!-- Card 4 -->
+        <div class="team-card bg-white rounded-2xl p-5 flex flex-col shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-accent-light flex items-center justify-center text-accent mb-4">
+                <i class="fas fa-cog text-lg"></i>
+            </div>
+            <h3 class="text-base font-bold text-gray-800 mb-3 tracking-tight">제품기술팀</h3>
+            <ul class="space-y-2.5">
+                <li class="flex items-start text-gray-500 text-xs leading-snug">
+                    <span class="text-accent mr-2">•</span> PoC 수행 및 벤치마크
+                </li>
+                <li class="flex items-start text-gray-500 text-xs leading-snug">
+                    <span class="text-accent mr-2">•</span> 기술 검토 리포트 작성
+                </li>
+            </ul>
+        </div>
+        <!-- Card 5 -->
+        <div class="team-card bg-white rounded-2xl p-5 flex flex-col shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-accent-light flex items-center justify-center text-accent mb-4">
+                <i class="fas fa-bullhorn text-lg"></i>
+            </div>
+            <h3 class="text-base font-bold text-gray-800 mb-3 tracking-tight">제품마케팅팀</h3>
+            <ul class="space-y-2.5">
+                <li class="flex items-start text-gray-500 text-xs leading-snug">
+                    <span class="text-accent mr-2">•</span> 캠페인 기획
+                </li>
+                <li class="flex items-start text-gray-500 text-xs leading-snug">
+                    <span class="text-accent mr-2">•</span> 메시지·성과 리포트 정리
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Elegant Process Flow (Infographic) -->
+    <div class="flex items-center justify-between w-full px-10 mb-12">
+        <div class="flex flex-col items-center space-y-3">
+            <div class="w-12 h-12 rounded-full bg-gray-50 border border-gray-100 flex items-center justify-center text-gray-400">
+                <i class="fas fa-folder-open"></i>
+            </div>
+            <span class="text-sm font-bold text-gray-600">자료 수집</span>
+        </div>
+        <div class="process-line mx-4 opacity-30"></div>
+        <div class="flex flex-col items-center space-y-3">
+            <div class="w-12 h-12 rounded-full bg-gray-50 border border-gray-100 flex items-center justify-center text-gray-400">
+                <i class="fas fa-compress-alt"></i>
+            </div>
+            <span class="text-sm font-bold text-gray-600">요약</span>
+        </div>
+        <div class="process-line mx-4 opacity-30"></div>
+        <div class="flex flex-col items-center space-y-3">
+            <div class="w-12 h-12 rounded-full bg-gray-50 border border-gray-100 flex items-center justify-center text-gray-400">
+                <i class="fas fa-file-alt"></i>
+            </div>
+            <span class="text-sm font-bold text-gray-600">문서 정리</span>
+        </div>
+        <div class="process-line mx-4 opacity-30"></div>
+        <div class="flex flex-col items-center space-y-3">
+            <div class="w-12 h-12 rounded-full bg-gray-50 border border-gray-100 flex items-center justify-center text-gray-400">
+                <i class="fas fa-share-alt"></i>
+            </div>
+            <span class="text-sm font-bold text-gray-600">공유</span>
+        </div>
+    </div>
+
+    <!-- Styled Message Box (Same as slide 4,5,6) -->
+    <div class="h-20 w-full relative z-20 mt-auto">
+        <div class="absolute inset-0 bg-accent-light rounded-2xl opacity-60"></div>
+        <div class="absolute inset-0 border border-accent/20 rounded-2xl"></div>
+        <div class="relative h-full flex items-center px-8">
+            <div class="w-10 h-10 rounded-full bg-accent flex items-center justify-center text-white text-lg mr-4 shadow-lg flex-shrink-0">
+                <i class="fa-solid fa-lightbulb"></i>
+            </div>
+            <div class="border-l border-accent/30 pl-4 h-10 flex items-center">
+                <p class="text-lg text-gray-800 font-light">
+                    우리는 매일 수많은 정보를 <span class="text-accent font-bold">수집하고 정해진 포맷으로 정리</span>하는 과정을 거치고 있습니다.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</body>
+</html>
